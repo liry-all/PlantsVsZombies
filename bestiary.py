@@ -25,8 +25,11 @@ COUNTERS = {
 
 
 class Bestiary:
+    PAGE_SIZE = 18
+
     def __init__(self):
         self.selected = "normal"
+        self.page = 0
 
     @staticmethod
     def card(index):
@@ -36,15 +39,32 @@ class Bestiary:
         if pygame.Rect(30, 25, 120, 44).collidepoint(pos):
             game.state = "menu"
             return
-        for index, kind in enumerate(ZOMBIES):
+        kinds = list(ZOMBIES)
+        page_count = max(1, (len(kinds) + self.PAGE_SIZE - 1) // self.PAGE_SIZE)
+        if pygame.Rect(1030, 25, 90, 44).collidepoint(pos):
+            self.page = max(0, self.page - 1)
+            return
+        if pygame.Rect(1130, 25, 90, 44).collidepoint(pos):
+            self.page = min(page_count - 1, self.page + 1)
+            return
+        start = self.page * self.PAGE_SIZE
+        for index, kind in enumerate(kinds[start:start+self.PAGE_SIZE]):
             if self.card(index).collidepoint(pos):
                 self.selected = kind
                 return
 
     def draw(self, game):
         game.button(pygame.Rect(30, 25, 120, 44), "返回")
-        game.text("僵尸图鉴 · 17 种", (640, 50), 34, (180, 230, 155), center=True, bold=True)
-        for index, (kind, spec) in enumerate(ZOMBIES.items()):
+        kinds = list(ZOMBIES)
+        page_count = max(1, (len(kinds) + self.PAGE_SIZE - 1) // self.PAGE_SIZE)
+        self.page = min(self.page, page_count - 1)
+        game.text(f"僵尸图鉴 · {len(kinds)} 种", (640, 50), 34, (180, 230, 155), center=True, bold=True)
+        game.button(pygame.Rect(1030, 25, 90, 44), "上一页", self.page > 0)
+        game.button(pygame.Rect(1130, 25, 90, 44), "下一页", self.page < page_count - 1)
+        game.text(f"{self.page + 1}/{page_count}", (1080, 88), 16, (180, 205, 185), center=True)
+        start = self.page * self.PAGE_SIZE
+        for index, kind in enumerate(kinds[start:start+self.PAGE_SIZE]):
+            spec = ZOMBIES[kind]
             rect = self.card(index)
             game.button(rect, "", kind == self.selected)
             game.assets.draw_thumbnail(game.screen, f"zombie_{kind}", pygame.Rect(rect.left+8, rect.top+4, 75, 100))
@@ -55,5 +75,6 @@ class Bestiary:
         pygame.draw.rect(game.screen, (43, 64, 61), (40, 520, 1188, 155), border_radius=14)
         game.assets.draw_thumbnail(game.screen, f"zombie_{self.selected}", pygame.Rect(55, 530, 135, 130))
         game.text(spec.name, (215, 535), 28, (230, 235, 170), bold=True)
-        game.text(spec.description or COUNTERS[self.selected], (215, 580), 22)
-        game.text(COUNTERS[self.selected], (215, 623), 20, (170, 215, 195))
+        counter = COUNTERS.get(self.selected, "保持本行输出，优先用范围伤害处理成群目标。")
+        game.text(spec.description or counter, (215, 580), 22)
+        game.text(counter, (215, 623), 20, (170, 215, 195))

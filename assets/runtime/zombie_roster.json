@@ -203,5 +203,165 @@
       135,
       160
     ]
+  },
+  "lostcity": {
+    "pam": "ZOMBIE_LOSTCITY_BASIC",
+    "equipment": [],
+    "static": true
+  },
+  "lostcity_imp": {
+    "pam": "ZOMBIE_LOSTCITY_IMP",
+    "equipment": [],
+    "static": true
+  },
+  "lostcity_flag": {
+    "pam": "ZOMBIE_LOSTCITY_FLAG",
+    "equipment": [],
+    "static": true
+  },
+  "pirate": {
+    "pam": "ZOMBIE_PIRATE_BASIC",
+    "equipment": [],
+    "static": true
+  },
+  "seagull": {
+    "pam": "ZOMBIE_PIRATE_SEAGULL",
+    "equipment": [],
+    "static": true
+  },
+  "swashbuckler": {
+    "pam": "ZOMBIE_SWASHBUCKLER",
+    "equipment": [],
+    "static": true
+  },
+  "catapult": {
+    "pam": "ZOMBIE_CATAPULT",
+    "equipment": [],
+    "static": true
+  },
+  "farmer": {
+    "pam": "ZOMBIE_FARMER",
+    "equipment": [],
+    "static": true
+  },
+  "poncho": {
+    "pam": "ZOMBIE_PONCHO",
+    "equipment": [],
+    "static": true
+  },
+  "steam": {
+    "pam": "ZOMBIE_STEAM_BASIC_ARMOR",
+    "equipment": [],
+    "static": true
+  },
+  "steam_imp": {
+    "pam": "ZOMBIE_STEAM_IMP",
+    "equipment": [],
+    "static": true
+  },
+  "steam_flag": {
+    "pam": "ZOMBIE_STEAM_FLAG",
+    "equipment": [],
+    "static": true
+  },
+  "speedster": {
+    "pam": "ZOMBIE_NEEDFORSPEED_BASIC",
+    "equipment": [],
+    "static": true
+  },
+  "icebear": {
+    "pam": "ZOMBIE_ICEYEARMONSTER",
+    "equipment": [],
+    "static": true
+  },
+  "yeti": {
+    "pam": "YETI",
+    "equipment": [],
+    "static": true
+  },
+  "fairy": {
+    "pam": "ZOMBIE_FAIRY_TALE_BASIC",
+    "equipment": [],
+    "static": true
+  },
+  "fairy_imp": {
+    "pam": "ZOMBIE_FAIRY_TALE_IMP",
+    "equipment": [],
+    "static": true
+  },
+  "witch": {
+    "pam": "ZOMBIE_FAIRY_TALE_WITCH",
+    "equipment": [],
+    "static": true
+  },
+  "necromancer": {
+    "pam": "ZOMBIE_HALLOWEEN_PUMPKIN_NECROMANCER",
+    "equipment": [],
+    "static": true
+  },
+  "snowball": {
+    "pam": "ZOMBIE_CHRISTMAS_SNOWBALL_PUSHER",
+    "equipment": [],
+    "static": true
+  },
+  "bumpercar": {
+    "pam": "ZOMBIE_BUMPERCAR",
+    "equipment": [],
+    "static": true
+  },
+  "piano": {
+    "pam": "ZOMBIE_PIANO",
+    "equipment": [],
+    "static": true
+  },
+  "schoolbus": {
+    "pam": "ZOMBIE_SCHOOLBUS_NORMAL",
+    "equipment": [],
+    "static": true
+  },
+  "van": {
+    "pam": "ZOMBIE_VAN",
+    "equipment": [],
+    "static": true
+  },
+  "slimes": {
+    "pam": "ZOMBIE_SLIMES",
+    "equipment": [],
+    "static": true
+  },
+  "chicken": {
+    "pam": "CHICKEN",
+    "equipment": [],
+    "static": true
+  },
+  "urchinpitcher": {
+    "pam": "ZOMBIE_SEAURCHINPITCHER",
+    "equipment": [],
+    "static": true
+  },
+  "bug": {
+    "pam": "ZOMBIE_LOSTCITY_BUG",
+    "equipment": [],
+    "static": true
+  },
+  "guide": {
+    "pam": "ZOMBIE_LOSTCITY_GUIDE",
+    "equipment": [],
+    "static": true
+  },
+  "lostpilot": {
+    "pam": "ZOMBIE_LOSTCITY_LOSTPILOT",
+    "equipment": [],
+    "static": true
+  },
+  "relichunter": {
+    "pam": "ZOMBIE_LOSTCITY_RELICHUNTER",
+    "equipment": [],
+    "static": true
+  },
+  "yearmonster": {
+    "pam": "ZOMBIE_YEARMONSTER",
+    "equipment": [],
+    "static": true
   }
 }

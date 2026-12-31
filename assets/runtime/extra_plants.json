@@ -192,12 +192,12 @@
   "gravebuster": {
     "pam": "GRAVEBUSTER",
     "crop": [
-      153,
-      225,
-      200,
-      258
+      115,
+      104,
+      278,
+      263
     ],
-    "atlas_parts": 3
+    "atlas_parts": 10
   },
   "jalapeno": {
     "pam": "JALAPENO",
@@ -704,10 +704,10 @@
     "crop": [
       145,
       98,
-      258,
+      236,
       234
     ],
-    "atlas_parts": 7
+    "atlas_parts": 6
   },
   "peanut": {
     "pam": "PEANUT",

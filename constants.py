@@ -187,6 +187,46 @@ ZOMBIES = {
     "tombraiser": ZombieSpec("墓碑召唤者", 350, 12, 30, 1.25, (90, 100, 115), 30, ability="tomb", description="定期在空格召出墓碑，阻挡直射；可用铲子清除。"),
 }
 
+# Additional independent zombie bodies available in the first resource bank.
+# They intentionally share the base walker state machine until their bespoke
+# world abilities are implemented; each still has its own extracted artwork,
+# stats and card in the bestiary.
+_EXTRA_ZOMBIES = {
+    "lostcity": ZombieSpec("失落之城僵尸", 180, 22, 22, 1.1, (150, 125, 95), 18),
+    "lostcity_imp": ZombieSpec("失落之城小鬼", 95, 34, 14, 0.8, (190, 145, 90), 12),
+    "lostcity_flag": ZombieSpec("失落之城旗帜僵尸", 200, 25, 22, 1.1, (170, 120, 95), 20),
+    "pirate": ZombieSpec("海盗僵尸", 190, 22, 22, 1.05, (125, 120, 145), 18),
+    "seagull": ZombieSpec("海鸥僵尸", 115, 30, 18, 0.9, (145, 155, 175), 15),
+    "swashbuckler": ZombieSpec("海盗剑客", 260, 25, 34, 0.85, (125, 105, 145), 28),
+    "catapult": ZombieSpec("投石车僵尸", 460, 9, 35, 1.5, (105, 110, 125), 42, ability="catapult", size=(94, 76), sprite_size=(135, 112)),
+    "farmer": ZombieSpec("农夫僵尸", 210, 20, 22, 1.1, (165, 135, 80), 22),
+    "poncho": ZombieSpec("斗篷僵尸", 260, 18, 25, 1.1, (180, 125, 75), 24, armor=90),
+    "steam": ZombieSpec("蒸汽僵尸", 300, 15, 28, 1.2, (105, 120, 125), 28, armor=120),
+    "steam_imp": ZombieSpec("蒸汽小鬼", 110, 35, 16, 0.8, (155, 135, 115), 14),
+    "steam_flag": ZombieSpec("蒸汽旗帜僵尸", 220, 22, 23, 1.1, (110, 130, 135), 22),
+    "speedster": ZombieSpec("极速僵尸", 120, 42, 18, 0.75, (185, 120, 90), 16),
+    "icebear": ZombieSpec("冰原巨兽", 700, 10, 38, 1.35, (125, 165, 185), 55, armor=240, size=(86, 90), sprite_size=(130, 145)),
+    "yeti": ZombieSpec("雪人僵尸", 520, 14, 32, 1.2, (150, 175, 185), 45, armor=120, size=(82, 86), sprite_size=(125, 140)),
+    "fairy": ZombieSpec("童话僵尸", 180, 24, 22, 1.0, (170, 125, 165), 20),
+    "fairy_imp": ZombieSpec("童话小鬼", 100, 38, 15, 0.75, (190, 130, 155), 14),
+    "witch": ZombieSpec("女巫僵尸", 260, 17, 26, 1.15, (115, 90, 150), 30, ability="witch"),
+    "necromancer": ZombieSpec("南瓜召唤者", 360, 14, 28, 1.2, (145, 90, 105), 35, ability="tomb", armor=100),
+    "snowball": ZombieSpec("雪球推手", 300, 14, 28, 1.2, (130, 170, 195), 30, armor=100),
+    "bumpercar": ZombieSpec("碰碰车僵尸", 420, 25, 55, 1.4, (115, 115, 125), 38, armor=180, size=(92, 76), sprite_size=(135, 112)),
+    "piano": ZombieSpec("钢琴僵尸", 260, 13, 28, 1.25, (105, 90, 110), 26, armor=80, size=(82, 76), sprite_size=(125, 108)),
+    "schoolbus": ZombieSpec("校车僵尸", 580, 10, 45, 1.5, (175, 155, 65), 50, armor=260, size=(110, 82), sprite_size=(155, 125)),
+    "van": ZombieSpec("厢式车僵尸", 500, 13, 38, 1.35, (100, 105, 120), 42, armor=180, size=(108, 82), sprite_size=(150, 120)),
+    "slimes": ZombieSpec("黏液僵尸", 230, 19, 24, 1.0, (90, 175, 120), 22),
+    "chicken": ZombieSpec("鸡群僵尸", 105, 40, 15, 0.7, (190, 165, 120), 13),
+    "urchinpitcher": ZombieSpec("海胆投手", 280, 16, 30, 1.2, (95, 150, 160), 28, ability="urchin"),
+    "bug": ZombieSpec("甲虫僵尸", 130, 35, 18, 0.8, (100, 145, 85), 15),
+    "guide": ZombieSpec("向导僵尸", 220, 20, 23, 1.0, (145, 125, 95), 22),
+    "lostpilot": ZombieSpec("失落飞行员", 190, 24, 22, 1.0, (135, 145, 155), 24),
+    "relichunter": ZombieSpec("遗迹猎人", 330, 19, 30, 1.0, (150, 115, 80), 32, armor=100),
+    "yearmonster": ZombieSpec("年兽僵尸", 900, 13, 80, 1.8, (160, 95, 75), 70, armor=260, size=(104, 100), sprite_size=(155, 170)),
+}
+ZOMBIES.update(_EXTRA_ZOMBIES)
+
 
 @dataclass(frozen=True)
 class LevelSpec:
@@ -201,6 +241,6 @@ class LevelSpec:
 
 LEVELS = (
     LevelSpec("晨光草坪", 3, 5, 2.8, 150, 6.0, ("normal", "flag", "cone", "camel", "normal")),
-    LevelSpec("雾中小径", 4, 7, 2.35, 250, 5.5, ("normal", "fast", "cone", "ra", "explorer", "pharaoh", "barrel", "excavator", "tombraiser")),
-    LevelSpec("铁桶来袭", 5, 9, 2.0, 350, 5.0, ("flag", "cone", "tank", "fast", "ra", "explorer", "pharaoh", "barrel", "excavator", "captain", "prospector", "camel", "cannon", "gargantuar", "bull", "tombraiser", "normal")),
+    LevelSpec("雾中小径", 4, 7, 2.35, 250, 5.5, ("normal", "fast", "cone", "ra", "explorer", "pharaoh", "barrel", "excavator", "tombraiser", "lostcity", "pirate", "farmer", "speedster")),
+    LevelSpec("铁桶来袭", 5, 10, 2.0, 350, 5.0, ("flag", "cone", "tank", "fast", "ra", "explorer", "pharaoh", "barrel", "excavator", "captain", "prospector", "camel", "cannon", "gargantuar", "bull", "tombraiser", "lostcity", "lostcity_imp", "lostcity_flag", "pirate", "seagull", "swashbuckler", "catapult", "farmer", "poncho", "steam", "steam_imp", "steam_flag", "speedster", "icebear", "yeti", "fairy", "fairy_imp", "witch", "necromancer", "snowball", "bumpercar", "piano", "schoolbus", "van", "slimes", "chicken", "urchinpitcher", "bug", "guide", "lostpilot", "relichunter", "yearmonster", "normal")),
 )

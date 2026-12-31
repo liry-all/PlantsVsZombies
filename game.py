@@ -452,7 +452,7 @@ class Game:
         for rect, label in zip((pygame.Rect(470, 250, 340, 62), pygame.Rect(470, 330, 340, 62), pygame.Rect(470, 410, 340, 62), pygame.Rect(470, 490, 340, 62)), ("开始游戏", "关卡选择", "设置", "退出")):
             self.button(rect, label)
         self.text("鼠标选择卡牌并点击草坪种植 · P 暂停 · S 铲子", (WIDTH // 2, 620), 18, (160, 174, 170), center=True)
-        self.button(pygame.Rect(950, 535, 230, 54), "僵尸图鉴 · 17 种")
+        self.button(pygame.Rect(950, 535, 230, 54), f"僵尸图鉴 · {len(ZOMBIES)} 种")
 
     def draw_levels(self) -> None:
         self.button(pygame.Rect(30, 30, 120, 44), "返回")
@@ -690,7 +690,7 @@ class Game:
             self.screen, visual_kind, sprite_rect.size, sprite_rect.midbottom,
             zombie.walk_distance, zombie.animation_time, zombie.attacking, phase=zombie.row * 0.173,
             damage_stage=zombie.damage_stage, equipment=zombie.equipment_variant, action=action, direction=zombie.direction)
-        if not drawn_asset and zombie.damage_stage == 0:
+        if not drawn_asset:
             drawn_asset = self.assets.draw_thumbnail(self.screen, asset_key, sprite_rect, alpha=255)
         if not drawn_asset:
             step = 0.0 if zombie.attacking else math.sin(zombie.walk_distance * math.tau / 38)
