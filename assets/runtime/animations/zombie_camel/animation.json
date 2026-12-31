@@ -1,0 +1,60 @@
+{
+  "frame_size": [
+    195,
+    274
+  ],
+  "columns": 8,
+  "reference_size": [
+    132,
+    228
+  ],
+  "anchor": [
+    122.0,
+    270
+  ],
+  "stride": 137.75000000000003,
+  "variants": [
+    "whole",
+    "whole",
+    "whole_hump",
+    "whole_hump",
+    "whole_tail",
+    "whole_tail",
+    "whole_bare",
+    "whole_bare"
+  ],
+  "clips": {
+    "walk": {
+      "count": 12,
+      "duration": 3.0
+    },
+    "eat": {
+      "count": 12,
+      "duration": 2.0
+    },
+    "walk_hump": {
+      "count": 12,
+      "duration": 3.0
+    },
+    "eat_hump": {
+      "count": 12,
+      "duration": 2.0
+    },
+    "walk_tail": {
+      "count": 12,
+      "duration": 3.0
+    },
+    "eat_tail": {
+      "count": 12,
+      "duration": 2.0
+    },
+    "walk_bare": {
+      "count": 12,
+      "duration": 3.0
+    },
+    "eat_bare": {
+      "count": 12,
+      "duration": 8.633333333333333
+    }
+  }
+}

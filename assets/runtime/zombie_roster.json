@@ -1,0 +1,207 @@
+{
+  "barrel_object": {
+    "pam": "ZOMBIE_PIRATE_BARREL_PUSHER_BARREL",
+    "equipment": [
+      ""
+    ],
+    "frame_size": [
+      133,
+      155
+    ]
+  },
+  "normal": {
+    "pam": "ZOMBIE_EGYPT_BASIC",
+    "equipment": []
+  },
+  "cone": {
+    "pam": "ZOMBIE_EGYPT_BASIC",
+    "equipment": [
+      "",
+      "_damaged",
+      "_heavy",
+      "_bare"
+    ],
+    "frame_size": [
+      187,
+      257
+    ]
+  },
+  "tank": {
+    "pam": "ZOMBIE_EGYPT_BASIC",
+    "equipment": [
+      "",
+      "_damaged",
+      "_heavy",
+      "_bare"
+    ],
+    "frame_size": [
+      187,
+      240
+    ]
+  },
+  "fast": {
+    "pam": "ZOMBIE_EGYPT_IMP",
+    "equipment": []
+  },
+  "tombraiser": {
+    "pam": "ZOMBIE_EGYPT_TOMBRAISER",
+    "equipment": [
+      ""
+    ],
+    "frame_size": [
+      189,
+      233
+    ]
+  },
+  "flag": {
+    "pam": "ZOMBIE_EGYPT_FLAG",
+    "equipment": [
+      ""
+    ],
+    "frame_size": [
+      244,
+      289
+    ]
+  },
+  "ra": {
+    "pam": "ZOMBIE_EGYPT_RA",
+    "equipment": [
+      ""
+    ],
+    "frame_size": [
+      252,
+      345
+    ]
+  },
+  "explorer": {
+    "pam": "ZOMBIE_EXPLORER",
+    "equipment": [
+      "",
+      "_unlit"
+    ],
+    "frame_size": [
+      255,
+      274
+    ]
+  },
+  "pharaoh": {
+    "pam": "ZOMBIE_EGYPT_SARCOPHAGUS",
+    "equipment": [
+      "",
+      "_bare"
+    ],
+    "frame_size": [
+      243,
+      258
+    ]
+  },
+  "barrel": {
+    "pam": "ZOMBIE_PIRATE_BARREL_PUSHER",
+    "equipment": [
+      "",
+      "_bare"
+    ],
+    "frame_size": [
+      271,
+      210
+    ]
+  },
+  "excavator": {
+    "pam": "ZOMBIE_LOSTCITY_EXCAVATOR",
+    "equipment": [
+      "",
+      "_bare"
+    ],
+    "frame_size": [
+      209,
+      266
+    ]
+  },
+  "gargantuar": {
+    "pam": "EGYPT_GARGANTUAR",
+    "equipment": [
+      "",
+      "_empty"
+    ],
+    "frame_size": [
+      500,
+      398
+    ]
+  },
+  "captain": {
+    "pam": "ZOMBIE_PIRATE_CAPTAIN",
+    "equipment": [
+      "",
+      "_empty"
+    ],
+    "frame_size": [
+      227,
+      244
+    ]
+  },
+  "cannon": {
+    "pam": "ZOMBIE_PIRATE_CANNON",
+    "equipment": [
+      ""
+    ],
+    "frame_size": [
+      368,
+      217
+    ]
+  },
+  "prospector": {
+    "pam": "ZOMBIE_PROSPECTOR",
+    "equipment": [
+      "",
+      "_unlit"
+    ],
+    "frame_size": [
+      201,
+      254
+    ]
+  },
+  "camel": {
+    "pam": "ZOMBIE_EGYPT_CAMEL",
+    "equipment": [
+      "",
+      "_hump",
+      "_tail",
+      "_bare"
+    ],
+    "frame_size": [
+      195,
+      274
+    ]
+  },
+  "bull": {
+    "pam": "ZOMBIE_WEST_BULLRIDER",
+    "equipment": [
+      "",
+      "_empty"
+    ],
+    "frame_size": [
+      410,
+      287
+    ]
+  },
+  "parrot": {
+    "pam": "ZOMBIE_PIRATE_CAPTAIN_PARROT",
+    "equipment": [
+      ""
+    ],
+    "frame_size": [
+      110,
+      99
+    ]
+  },
+  "bull_rider": {
+    "pam": "ZOMBIE_WEST_BULLRIDER",
+    "equipment": [
+      ""
+    ],
+    "frame_size": [
+      135,
+      160
+    ]
+  }
+}

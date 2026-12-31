@@ -1,0 +1,60 @@
+{
+  "frame_size": [
+    187,
+    240
+  ],
+  "columns": 8,
+  "reference_size": [
+    121,
+    228
+  ],
+  "anchor": [
+    109.5,
+    236
+  ],
+  "stride": 88.69999999999999,
+  "variants": [
+    "whole",
+    "whole",
+    "whole_damaged",
+    "whole_damaged",
+    "whole_heavy",
+    "whole_heavy",
+    "whole_bare",
+    "whole_bare"
+  ],
+  "clips": {
+    "walk": {
+      "count": 12,
+      "duration": 3.0
+    },
+    "eat": {
+      "count": 12,
+      "duration": 8.633333333333333
+    },
+    "walk_damaged": {
+      "count": 12,
+      "duration": 3.0
+    },
+    "eat_damaged": {
+      "count": 12,
+      "duration": 8.633333333333333
+    },
+    "walk_heavy": {
+      "count": 12,
+      "duration": 3.0
+    },
+    "eat_heavy": {
+      "count": 12,
+      "duration": 8.633333333333333
+    },
+    "walk_bare": {
+      "count": 12,
+      "duration": 3.0
+    },
+    "eat_bare": {
+      "count": 12,
+      "duration": 8.633333333333333
+    }
+  }
+}

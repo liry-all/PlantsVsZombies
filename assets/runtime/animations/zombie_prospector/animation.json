@@ -1,0 +1,50 @@
+{
+  "frame_size": [
+    201,
+    254
+  ],
+  "columns": 8,
+  "reference_size": [
+    146,
+    212
+  ],
+  "anchor": [
+    107.0,
+    249
+  ],
+  "stride": 82.5,
+  "variants": [
+    "whole",
+    "whole",
+    "whole",
+    "whole_unlit",
+    "whole_unlit",
+    "whole_unlit"
+  ],
+  "clips": {
+    "walk": {
+      "count": 12,
+      "duration": 1.9666666666666666
+    },
+    "eat": {
+      "count": 12,
+      "duration": 6.8
+    },
+    "ability": {
+      "count": 8,
+      "duration": 0.26666666666666666
+    },
+    "walk_unlit": {
+      "count": 12,
+      "duration": 1.9666666666666666
+    },
+    "eat_unlit": {
+      "count": 12,
+      "duration": 6.8
+    },
+    "ability_unlit": {
+      "count": 8,
+      "duration": 0.26666666666666666
+    }
+  }
+}

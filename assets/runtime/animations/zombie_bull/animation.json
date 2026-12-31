@@ -1,0 +1,60 @@
+{
+  "frame_size": [
+    410,
+    287
+  ],
+  "columns": 8,
+  "reference_size": [
+    276,
+    242
+  ],
+  "anchor": [
+    206.0,
+    283
+  ],
+  "stride": 73.2625,
+  "variants": [
+    "whole",
+    "whole",
+    "whole",
+    "whole",
+    "whole_empty",
+    "whole_empty",
+    "whole_empty",
+    "whole_empty"
+  ],
+  "clips": {
+    "walk": {
+      "count": 12,
+      "duration": 3.75
+    },
+    "eat": {
+      "count": 12,
+      "duration": 8.791666666666666
+    },
+    "run": {
+      "count": 12,
+      "duration": 1.125
+    },
+    "ability": {
+      "count": 8,
+      "duration": 4.791666666666667
+    },
+    "walk_empty": {
+      "count": 12,
+      "duration": 3.75
+    },
+    "eat_empty": {
+      "count": 12,
+      "duration": 8.791666666666666
+    },
+    "run_empty": {
+      "count": 12,
+      "duration": 1.125
+    },
+    "ability_empty": {
+      "count": 8,
+      "duration": 4.791666666666667
+    }
+  }
+}

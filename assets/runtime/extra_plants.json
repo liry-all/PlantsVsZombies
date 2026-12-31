@@ -1,0 +1,142 @@
+{
+  "repeater": {
+    "pam": "REPEATER",
+    "crop": [
+      139,
+      128,
+      257,
+      251
+    ],
+    "atlas_parts": 10
+  },
+  "tallnut": {
+    "pam": "TALLNUT",
+    "crop": [
+      136,
+      52,
+      251,
+      242
+    ],
+    "atlas_parts": 7
+  },
+  "snowpea": {
+    "pam": "SNOWPEA",
+    "crop": [
+      131,
+      122,
+      259,
+      246
+    ],
+    "atlas_parts": 10
+  },
+  "potatomine": {
+    "pam": "POTATOMINE",
+    "crop": [
+      137,
+      136,
+      253,
+      240
+    ],
+    "atlas_parts": 12
+  },
+  "spikeweed": {
+    "pam": "SPIKEWEED",
+    "crop": [
+      119,
+      195,
+      275,
+      257
+    ],
+    "atlas_parts": 4
+  },
+  "threepeater": {
+    "pam": "THREEPEATER",
+    "crop": [
+      105,
+      105,
+      276,
+      249
+    ],
+    "atlas_parts": 12
+  },
+  "cabbagepult": {
+    "pam": "CABBAGEPULT",
+    "crop": [
+      86,
+      105,
+      254,
+      251
+    ],
+    "atlas_parts": 10
+  },
+  "bonkchoy": {
+    "pam": "BONKCHOY",
+    "crop": [
+      99,
+      73,
+      293,
+      237
+    ],
+    "atlas_parts": 13
+  },
+  "snapdragon": {
+    "pam": "SNAPDRAGON",
+    "crop": [
+      134,
+      96,
+      264,
+      253
+    ],
+    "atlas_parts": 14
+  },
+  "bloomerang": {
+    "pam": "BLOOMERANG",
+    "crop": [
+      128,
+      119,
+      265,
+      248
+    ],
+    "atlas_parts": 13
+  },
+  "melonpult": {
+    "pam": "MELONPULT",
+    "crop": [
+      71,
+      76,
+      265,
+      246
+    ],
+    "atlas_parts": 10
+  },
+  "wintermelon": {
+    "pam": "WINTERMELON",
+    "crop": [
+      71,
+      76,
+      265,
+      246
+    ],
+    "atlas_parts": 10
+  },
+  "lightningreed": {
+    "pam": "LIGHTNINGREED",
+    "crop": [
+      127,
+      118,
+      218,
+      236
+    ],
+    "atlas_parts": 9
+  },
+  "squash": {
+    "pam": "SQUASH",
+    "crop": [
+      129,
+      90,
+      263,
+      255
+    ],
+    "atlas_parts": 8
+  }
+}

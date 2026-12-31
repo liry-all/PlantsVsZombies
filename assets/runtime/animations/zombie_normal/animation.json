@@ -1,0 +1,35 @@
+{
+  "frame_size": [
+    188,
+    211
+  ],
+  "columns": 8,
+  "reference_size": [
+    121,
+    199
+  ],
+  "anchor": [
+    109.5,
+    207
+  ],
+  "stride": 90.59999999999997,
+  "variants": [
+    "whole",
+    "no_arm",
+    "headless",
+    "arm",
+    "head"
+  ],
+  "clips": {
+    "walk": {
+      "file": "walk.png",
+      "count": 45,
+      "duration": 3.0
+    },
+    "eat": {
+      "file": "eat.png",
+      "count": 130,
+      "duration": 8.633333333333333
+    }
+  }
+}

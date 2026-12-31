@@ -1,0 +1,40 @@
+{
+  "frame_size": [
+    255,
+    274
+  ],
+  "columns": 8,
+  "reference_size": [
+    191,
+    224
+  ],
+  "anchor": [
+    128.5,
+    270
+  ],
+  "stride": 79.35,
+  "variants": [
+    "whole",
+    "whole",
+    "whole_unlit",
+    "whole_unlit"
+  ],
+  "clips": {
+    "walk": {
+      "count": 12,
+      "duration": 2.0
+    },
+    "eat": {
+      "count": 12,
+      "duration": 6.333333333333333
+    },
+    "walk_unlit": {
+      "count": 12,
+      "duration": 2.0
+    },
+    "eat_unlit": {
+      "count": 12,
+      "duration": 6.333333333333333
+    }
+  }
+}

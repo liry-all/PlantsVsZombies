@@ -1,0 +1,27 @@
+# 运行时资源
+
+这里放已经从图集裁剪出的单个 PNG 帧。角色文件包括 `plant_sunflower.png`、`zombie_normal.png` 等；`sun_icon.png`、`shovel_icon.png` 和 `pause_icon.png` 是从 `uicommon.rsb.smf` 的 HUD 图集裁剪出的界面图标。
+
+现有 18 种植物及 17 种僵尸。新增的双发射手、高坚果、寒冰射手、土豆地雷、地刺、三线射手、卷心菜投手、菜问、火龙草、回旋镖射手、西瓜投手、冰西瓜、闪电芦苇和窝瓜由 `python tools/build_plant_sprites.py` 导出；按本地 `plant1.rsb_unpack` 中的 PAM 和资源坐标逐层合成，不直接显示图集。导出工具需要 Pillow，运行游戏只需要 Pygame。
+
+`extra_plants.json` 记录 14 种新增植物的源 PAM 名称、裁剪区域和合成部件数。`plant_potatomine_unarmed.png` 与武装外观共用裁剪范围，准备阶段不会切换位置。新增闭眼变体只处理独立眼睛图层，不改动其他部件；无独立眼睛的部件保留原图。摇摆、攻击反馈、喷火/闪电/抛射轨迹和窝瓜跳跃由游戏逻辑驱动，未声称恢复所有安卓攻击时间轴。
+
+寒冰射手的 `snowpea_crystalgroup` 是默认外观中的头后冰晶叶片，必须保留。导出器只按确切名称隐藏坚果的可选水晶状态，不再按 `crystal` 子串统一隐藏，以免误删正常身体部件。寒冰射手的睁眼和闭眼图已一并重新导出。
+
+`assets/pvz2_extracted/**/ATLASES/*.PNG` 是图集，包含多个动画部件，不能直接作为植物或僵尸绘制。没有对应单帧文件时，游戏会使用 Pygame 占位图形；这样不会把组合图错误地显示在角色格子中。
+
+角色由 RTON 中的 atlas 坐标和 PAM 的 `idle` 首帧重组，并自动裁剪透明边界。HUD 图标使用 `tools/build_ui_icons.ps1` 按 RTON 坐标裁剪，运行时不会读取 APK、RSB 或 SMF。
+
+2026-12-31 修正：PAM 条目中 `sprite=true` 时，`resource` 引用的是 `pam.sprite` 子动画，而不是 `pam.image` 图片。导出脚本现已递归解析子动画，依次合成图片自身及各父级的变换，并继承颜色、透明度及绘制顺序；每个分支独立复制颜色，避免阴影色污染其他部件。
+
+当前输出使用无装饰的默认外观：隐藏 `custom_*` / `_custom*` 饰品层，以及坚果的护甲、水晶状态层；普通埃及僵尸隐藏两种护甲和黄油状态。原 Android 游戏由程序选择这些可选层，仅凭 PAM 同时绘制所有部件会出现多套饰品、装备叠加。
+
+根目录中的角色图片是静态首帧，`build_runtime_sprites.ps1` 对非零子动画帧请求会明确报错，避免把变化帧误当成完整角色。可运行 `python tools/verify_runtime_assets.py` 检查素材加载、种植操作，并在 `artifacts/asset_review` 生成植物预览和游戏画面截图。
+
+`plant_*_blink.png` 是与原首帧尺寸一致的闭眼变体。向日葵、豌豆射手和坚果替换为原素材的闭眼部件并对齐眼睛中心；樱桃炸弹仅压扁眼睛图层。游戏按植物生存时间混合睁眼/闭眼帧，再以根部为支点摇摆；卡牌继续使用睁眼首帧。运行 `tools/build_runtime_sprites.ps1` 会同时生成这四张变体。
+
+`animations/zombie_*/` 存放 17 种僵尸及辅助角色的动作，由 `python tools/build_zombie_roster.py` 从本地 PAM 生成（导出时需要 Pillow）。每张动作图包含多个帧，游戏通过专门的动画加载器逐帧裁剪播放。每种角色的所有帧共用裁剪区域和脚底基准；行走按实际移动距离推进，啃咬按战斗时间播放。定位辅助层 `ground_swatch*`、可选饰品和黄油状态不参与合成。路障和铁桶分别选择真实 armor1 / armor2 层，不同时显示。用 `python tools/verify_zombie_roster.py` 检查全阵容，旧动画验证器继续检查原普通/快速僵尸的逐帧行为。
+
+`zombie_roster.json` 记录源 PAM、装备模式。`_damaged`、`_heavy`、`_bare` 对应破损/重损/破甲；`_unlit` 对应熄灭火把或引信，`_empty` 对应巨人/公牛投掷后及船长放飞后的外观。骆驼有头/驼峰/尾三块木牌。装备模式可与伤残模式组合，例如 `walk_no_arm_bare.png`，保持脚底原点不变。特殊动作使用 `ability.png`，巨人有 `smash.png`，公牛有 `run.png`。辅助角色为鹦鹉、木桶和牛仔骑手；辅助角色不计入图鉴的 17 种类型。游戏墓碑使用程序绘制的占位图形。
+
+每组动作另有 `_no_arm`（断臂身体）、`_headless`（断臂无头身体）、`_arm`（前臂、手掌及上臂表层）、`_head`（头部、下颌及头饰）四种变体。它们通过原分层重新合成，共用同一帧原点；身体移除部件后会显露其后的衣服、骨茬。掉落效果采样命中时的部件帧，随后独立运动。运行 `python tools/verify_zombie_damage.py` 可验证 30% 断臂、严格低于 10% 掉头、阈值不重复触发及子弹/炸弹/死亡结算。

@@ -1,0 +1,30 @@
+{
+  "frame_size": [
+    133,
+    155
+  ],
+  "columns": 8,
+  "reference_size": [
+    123,
+    147
+  ],
+  "anchor": [
+    66.5,
+    150
+  ],
+  "stride": 90,
+  "variants": [
+    "whole",
+    "whole"
+  ],
+  "clips": {
+    "walk": {
+      "count": 12,
+      "duration": 12.0
+    },
+    "eat": {
+      "count": 12,
+      "duration": 12.0
+    }
+  }
+}
