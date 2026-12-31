@@ -1,0 +1,53 @@
+{
+  "pam": "IMAGES/1200/EGYPT/TOMBSTONES/TOMBSTONE_EGYPT_HIEROGLYPH/TOMBSTONE_EGYPT_HIEROGLYPH.PAM",
+  "atlas": "ATLASES/EGYPT_GRAVESTONE_1200_00.PNG",
+  "atlas_regions": [
+    [
+      388,
+      153,
+      120,
+      150
+    ],
+    [
+      388,
+      1,
+      120,
+      150
+    ],
+    [
+      1,
+      198,
+      114,
+      148
+    ],
+    [
+      117,
+      260,
+      112,
+      148
+    ],
+    [
+      1,
+      348,
+      112,
+      120
+    ]
+  ],
+  "crop": [
+    90,
+    125,
+    211,
+    276
+  ],
+  "states": [
+    "undamaged",
+    "damage1",
+    "damage2",
+    "damage3",
+    "damage4"
+  ],
+  "size": [
+    121,
+    151
+  ]
+}

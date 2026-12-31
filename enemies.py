@@ -61,7 +61,8 @@ def launch_imp(game: Game, owner: Zombie, target_x: float):
             z.visual_kind = "bull_rider"
         z.air_duration = 1.2
         z.air_start_x = z.x
-        z.air_target_x = max(GRID_X+25, min(GRID_X+GRID_W-100, target_x))
+        # Count columns from the left, starting at 1: never land before column 3.
+        z.air_target_x = max(GRID_X+2*CELL_W, min(GRID_X+GRID_W-100, target_x))
     return z
 
 
@@ -87,7 +88,7 @@ def perform_action(game: Game, z: Zombie):
     action = z.action
     z.action, z.action_time = "", 0
     if action == "throw":
-        launch_imp(game, z, GRID_X+CELL_W*(1.4 if z.kind == "gargantuar" else 2.4))
+        launch_imp(game, z, GRID_X+CELL_W*2.4)
         z.ability_used = True
     elif action == "smash" and z.target_cell:
         plant = game.plants.get(z.target_cell)
@@ -98,7 +99,7 @@ def perform_action(game: Game, z: Zombie):
                 game.plants.pop(z.target_cell, None)
         z.attack_timer = z.spec.attack_interval
     elif action == "fire":
-        launch_imp(game, z, GRID_X+CELL_W*(1.2+z.summon_count % 3))
+        launch_imp(game, z, GRID_X+CELL_W*(2.2+z.summon_count % 3))
         z.summon_count += 1
         z.ability_timer = 11
 

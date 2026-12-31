@@ -2,9 +2,9 @@
 
 这里放已经从图集裁剪出的单个 PNG 帧。角色文件包括 `plant_sunflower.png`、`zombie_normal.png` 等；`sun_icon.png`、`shovel_icon.png` 和 `pause_icon.png` 是从 `uicommon.rsb.smf` 的 HUD 图集裁剪出的界面图标。
 
-现有 18 种植物及 17 种僵尸。新增的双发射手、高坚果、寒冰射手、土豆地雷、地刺、三线射手、卷心菜投手、菜问、火龙草、回旋镖射手、西瓜投手、冰西瓜、闪电芦苇和窝瓜由 `python tools/build_plant_sprites.py` 导出；按本地 `plant1.rsb_unpack` 中的 PAM 和资源坐标逐层合成，不直接显示图集。导出工具需要 Pillow，运行游戏只需要 Pygame。
+现有 89 种植物及 17 种僵尸。植物由 `python tools/build_plant_sprites.py` 导出；脚本按本地 `plant1.rsb_unpack` 和 `plant2.rsb_unpack` 中的 PAM、资源坐标逐层合成，不直接显示图集。导出工具需要 Pillow，运行游戏只需要 Pygame。
 
-`extra_plants.json` 记录 14 种新增植物的源 PAM 名称、裁剪区域和合成部件数。`plant_potatomine_unarmed.png` 与武装外观共用裁剪范围，准备阶段不会切换位置。新增闭眼变体只处理独立眼睛图层，不改动其他部件；无独立眼睛的部件保留原图。摇摆、攻击反馈、喷火/闪电/抛射轨迹和窝瓜跳跃由游戏逻辑驱动，未声称恢复所有安卓攻击时间轴。
+`extra_plants.json` 记录 85 个 PAM 植物的源名称、裁剪区域和合成部件数；连同基础四种植物共 89 种可选卡牌。`plant_potatomine_unarmed.png` 与武装外观共用裁剪范围，准备阶段不会切换位置。新增闭眼变体只处理独立眼睛图层，不改动其他部件；无独立眼睛的部件保留原图。摇摆、攻击反馈、范围伤害、减速、生产、闪电和抛射轨迹由游戏逻辑驱动，未声称恢复所有安卓攻击时间轴。
 
 寒冰射手的 `snowpea_crystalgroup` 是默认外观中的头后冰晶叶片，必须保留。导出器只按确切名称隐藏坚果的可选水晶状态，不再按 `crystal` 子串统一隐藏，以免误删正常身体部件。寒冰射手的睁眼和闭眼图已一并重新导出。
 
@@ -22,6 +22,8 @@
 
 `animations/zombie_*/` 存放 17 种僵尸及辅助角色的动作，由 `python tools/build_zombie_roster.py` 从本地 PAM 生成（导出时需要 Pillow）。每张动作图包含多个帧，游戏通过专门的动画加载器逐帧裁剪播放。每种角色的所有帧共用裁剪区域和脚底基准；行走按实际移动距离推进，啃咬按战斗时间播放。定位辅助层 `ground_swatch*`、可选饰品和黄油状态不参与合成。路障和铁桶分别选择真实 armor1 / armor2 层，不同时显示。用 `python tools/verify_zombie_roster.py` 检查全阵容，旧动画验证器继续检查原普通/快速僵尸的逐帧行为。
 
-`zombie_roster.json` 记录源 PAM、装备模式。`_damaged`、`_heavy`、`_bare` 对应破损/重损/破甲；`_unlit` 对应熄灭火把或引信，`_empty` 对应巨人/公牛投掷后及船长放飞后的外观。骆驼有头/驼峰/尾三块木牌。装备模式可与伤残模式组合，例如 `walk_no_arm_bare.png`，保持脚底原点不变。特殊动作使用 `ability.png`，巨人有 `smash.png`，公牛有 `run.png`。辅助角色为鹦鹉、木桶和牛仔骑手；辅助角色不计入图鉴的 17 种类型。游戏墓碑使用程序绘制的占位图形。
+`zombie_roster.json` 记录源 PAM、装备模式。`_damaged`、`_heavy`、`_bare` 对应破损/重损/破甲；`_unlit` 对应熄灭火把或引信，`_empty` 对应巨人/公牛投掷后及船长放飞后的外观。骆驼有头/驼峰/尾三块木牌。装备模式可与伤残模式组合，例如 `walk_no_arm_bare.png`，保持脚底原点不变。特殊动作使用 `ability.png`，巨人有 `smash.png`，公牛有 `run.png`。辅助角色为鹦鹉、木桶和牛仔骑手；辅助角色不计入图鉴的 17 种类型。
+
+`tombstone_0.png` 至 `tombstone_4.png` 为埃及墓碑的完整及四级破损外观，来自本地 `EGYPT_GRAVESTONE_1200_00.PNG` 和 `TOMBSTONE_EGYPT_HIEROGLYPH.PAM`。背景资源没有解码后的图集坐标索引，因此导出器使用按 PAM 图片尺寸和实际图集核对的区域，再应用 PAM 注册点和每级状态的位置；具体区域写入 `tombstone.json`。所有状态共用 121×151 画布，破损后保留原有高度变化和脚底位置，不单独拉伸。运行 `python tools/build_tombstone_sprites.py` 可重建，不生成 `.log` / `.err`；运行游戏只需这些 PNG。生命在 80%、60%、40%、20% 时逐级切换，并有受击闪亮反馈。原占格、挡弹和铲除逻辑不变；图片缺失时保留占位绘制。
 
 每组动作另有 `_no_arm`（断臂身体）、`_headless`（断臂无头身体）、`_arm`（前臂、手掌及上臂表层）、`_head`（头部、下颌及头饰）四种变体。它们通过原分层重新合成，共用同一帧原点；身体移除部件后会显露其后的衣服、骨茬。掉落效果采样命中时的部件帧，随后独立运动。运行 `python tools/verify_zombie_damage.py` 可验证 30% 断臂、严格低于 10% 掉头、阈值不重复触发及子弹/炸弹/死亡结算。

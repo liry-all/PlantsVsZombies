@@ -5,7 +5,7 @@ from itertools import count
 
 import pygame
 
-from constants import CELL_H, CELL_W, GRID_X, GRID_Y, PLANTS, SUN_SIZE, ZOMBIES
+from constants import CELL_H, CELL_W, GRID_X, GRID_Y, PLANTS, SUN_SIZE, TOMBSTONE_HP, ZOMBIES
 
 _zombie_ids = count(1)
 
@@ -147,8 +147,13 @@ class Zombie:
 class Tombstone:
     row: int
     col: int
-    hp: int = 180
+    hp: int = TOMBSTONE_HP
+    flash: float = 0.0
     uid: int = field(default_factory=lambda: next(_zombie_ids), init=False)
+
+    @property
+    def damage_stage(self) -> int:
+        return max(0, min(4, int((TOMBSTONE_HP-self.hp)*5/TOMBSTONE_HP)))
 
     @property
     def rect(self) -> pygame.Rect:
@@ -195,6 +200,7 @@ class Projectile:
     target_uid: int = 0
     returning: bool = False
     hit_ids: set[int] = field(default_factory=set)
+    direction: int = 1
 
     def __post_init__(self):
         self.start_x, self.start_y = self.x, self.y

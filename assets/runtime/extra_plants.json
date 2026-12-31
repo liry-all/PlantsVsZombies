@@ -138,5 +138,715 @@
       255
     ],
     "atlas_parts": 8
+  },
+  "cactus": {
+    "pam": "CACTUS",
+    "crop": [
+      94,
+      50,
+      278,
+      241
+    ],
+    "atlas_parts": 16
+  },
+  "citron": {
+    "pam": "CITRON",
+    "crop": [
+      122,
+      125,
+      271,
+      258
+    ],
+    "atlas_parts": 16
+  },
+  "coconutcannon": {
+    "pam": "COCONUTCANNON",
+    "crop": [
+      69,
+      70,
+      281,
+      248
+    ],
+    "atlas_parts": 11
+  },
+  "garlic": {
+    "pam": "GARLIC",
+    "crop": [
+      133,
+      107,
+      256,
+      240
+    ],
+    "atlas_parts": 9
+  },
+  "grapeshot": {
+    "pam": "GRAPESHOT",
+    "crop": [
+      109,
+      83,
+      260,
+      250
+    ],
+    "atlas_parts": 26
+  },
+  "gravebuster": {
+    "pam": "GRAVEBUSTER",
+    "crop": [
+      153,
+      225,
+      200,
+      258
+    ],
+    "atlas_parts": 3
+  },
+  "jalapeno": {
+    "pam": "JALAPENO",
+    "crop": [
+      150,
+      95,
+      247,
+      256
+    ],
+    "atlas_parts": 8
+  },
+  "kernalpult": {
+    "pam": "KERNALPULT",
+    "crop": [
+      79,
+      103,
+      263,
+      243
+    ],
+    "atlas_parts": 13
+  },
+  "primalpotatomine": {
+    "pam": "PRIMALPOTATOMINE",
+    "crop": [
+      138,
+      144,
+      257,
+      241
+    ],
+    "atlas_parts": 13
+  },
+  "splitpea": {
+    "pam": "SPLITPEA",
+    "crop": [
+      118,
+      130,
+      277,
+      255
+    ],
+    "atlas_parts": 12
+  },
+  "starfruit": {
+    "pam": "STARFRUIT",
+    "crop": [
+      137,
+      147,
+      257,
+      245
+    ],
+    "atlas_parts": 4
+  },
+  "torchwood": {
+    "pam": "TORCHWOOD",
+    "crop": [
+      125,
+      47,
+      264,
+      237
+    ],
+    "atlas_parts": 18
+  },
+  "spikerock": {
+    "pam": "SPIKEROCK",
+    "crop": [
+      125,
+      196,
+      266,
+      271
+    ],
+    "atlas_parts": 12
+  },
+  "electricblueberry": {
+    "pam": "ELECTRICBLUEBERRY",
+    "crop": [
+      151,
+      173,
+      237,
+      242
+    ],
+    "atlas_parts": 13
+  },
+  "pumpkin": {
+    "pam": "PUMPKIN",
+    "crop": [
+      101,
+      176,
+      283,
+      264
+    ],
+    "atlas_parts": 1
+  },
+  "vamporcini": {
+    "pam": "VAMPORCINI",
+    "crop": [
+      118,
+      149,
+      255,
+      246
+    ],
+    "atlas_parts": 13
+  },
+  "turnip": {
+    "pam": "TURNIP",
+    "crop": [
+      127,
+      86,
+      255,
+      240
+    ],
+    "atlas_parts": 24
+  },
+  "springbean": {
+    "pam": "SPRINGBEAN",
+    "crop": [
+      151,
+      106,
+      220,
+      231
+    ],
+    "atlas_parts": 7
+  },
+  "toadstool": {
+    "pam": "TOADSTOOL",
+    "crop": [
+      121,
+      129,
+      261,
+      243
+    ],
+    "atlas_parts": 15
+  },
+  "thymewarp": {
+    "pam": "THYMEWARP",
+    "crop": [
+      143,
+      122,
+      231,
+      238
+    ],
+    "atlas_parts": 11
+  },
+  "winterrambutan": {
+    "pam": "WINTERRAMBUTAN",
+    "crop": [
+      91,
+      124,
+      278,
+      275
+    ],
+    "atlas_parts": 12
+  },
+  "wintersweet": {
+    "pam": "WINTERSWEET",
+    "crop": [
+      119,
+      123,
+      252,
+      259
+    ],
+    "atlas_parts": 42
+  },
+  "wizardthorns": {
+    "pam": "WIZARDTHORNS",
+    "crop": [
+      115,
+      124,
+      289,
+      265
+    ],
+    "atlas_parts": 31
+  },
+  "agave": {
+    "pam": "AGAVE",
+    "crop": [
+      104,
+      90,
+      265,
+      257
+    ],
+    "atlas_parts": 21
+  },
+  "akee": {
+    "pam": "AKEE",
+    "crop": [
+      151,
+      118,
+      252,
+      234
+    ],
+    "atlas_parts": 13
+  },
+  "bamboo": {
+    "pam": "BAMBOO",
+    "crop": [
+      140,
+      120,
+      253,
+      248
+    ],
+    "atlas_parts": 33
+  },
+  "peapod": {
+    "pam": "PEAPOD",
+    "crop": [
+      122,
+      94,
+      247,
+      267
+    ],
+    "atlas_parts": 12
+  },
+  "primalpeashooter": {
+    "pam": "PRIMALPEASHOOTER",
+    "crop": [
+      140,
+      117,
+      258,
+      247
+    ],
+    "atlas_parts": 11
+  },
+  "primalwallnut": {
+    "pam": "PRIMALWALLNUT",
+    "crop": [
+      138,
+      87,
+      255,
+      240
+    ],
+    "atlas_parts": 9
+  },
+  "acorn": {
+    "pam": "ACORN",
+    "crop": [
+      145,
+      119,
+      238,
+      246
+    ],
+    "atlas_parts": 7
+  },
+  "applemortar": {
+    "pam": "APPLEMORTAR",
+    "crop": [
+      112,
+      57,
+      264,
+      258
+    ],
+    "atlas_parts": 21
+  },
+  "banana": {
+    "pam": "BANANA",
+    "crop": [
+      130,
+      84,
+      259,
+      262
+    ],
+    "atlas_parts": 11
+  },
+  "bitpeashooter": {
+    "pam": "BITPEASHOOTER",
+    "crop": [
+      141,
+      126,
+      261,
+      248
+    ],
+    "atlas_parts": 10
+  },
+  "blowver": {
+    "pam": "BLOWVER",
+    "crop": [
+      128,
+      90,
+      260,
+      235
+    ],
+    "atlas_parts": 11
+  },
+  "bowlingbulb": {
+    "pam": "BOWLINGBULB",
+    "crop": [
+      120,
+      134,
+      262,
+      258
+    ],
+    "atlas_parts": 23
+  },
+  "bramble": {
+    "pam": "BRAMBLE",
+    "crop": [
+      117,
+      124,
+      250,
+      261
+    ],
+    "atlas_parts": 72
+  },
+  "buttercup": {
+    "pam": "BUTTERCUP",
+    "crop": [
+      132,
+      120,
+      268,
+      261
+    ],
+    "atlas_parts": 22
+  },
+  "caulipower": {
+    "pam": "CAULIPOWER",
+    "crop": [
+      138,
+      104,
+      255,
+      270
+    ],
+    "atlas_parts": 19
+  },
+  "chardguard": {
+    "pam": "CHARDGUARD",
+    "crop": [
+      127,
+      108,
+      260,
+      265
+    ],
+    "atlas_parts": 11
+  },
+  "chomper": {
+    "pam": "CHOMPER",
+    "crop": [
+      122,
+      63,
+      278,
+      245
+    ],
+    "atlas_parts": 33
+  },
+  "cobcannon": {
+    "pam": "COBCANNON",
+    "crop": [
+      132,
+      86,
+      390,
+      262
+    ],
+    "atlas_parts": 35
+  },
+  "dandelion": {
+    "pam": "DANDELION",
+    "crop": [
+      128,
+      128,
+      265,
+      274
+    ],
+    "atlas_parts": 15
+  },
+  "electriccurrant": {
+    "pam": "ELECTRICCURRANT",
+    "crop": [
+      147,
+      122,
+      239,
+      248
+    ],
+    "atlas_parts": 26
+  },
+  "firepeashooter": {
+    "pam": "FIREPEASHOOTER",
+    "crop": [
+      127,
+      65,
+      258,
+      246
+    ],
+    "atlas_parts": 22
+  },
+  "fumeshroom": {
+    "pam": "FUMESHROOM",
+    "crop": [
+      127,
+      106,
+      264,
+      234
+    ],
+    "atlas_parts": 19
+  },
+  "gatlingpea": {
+    "pam": "GATLINGPEA",
+    "crop": [
+      133,
+      109,
+      266,
+      248
+    ],
+    "atlas_parts": 24
+  },
+  "ghostpepper": {
+    "pam": "GHOSTPEPPER",
+    "crop": [
+      161,
+      93,
+      242,
+      239
+    ],
+    "atlas_parts": 15
+  },
+  "guacodile": {
+    "pam": "GUACODILE",
+    "crop": [
+      128,
+      148,
+      267,
+      234
+    ],
+    "atlas_parts": 16
+  },
+  "hocuscrocus": {
+    "pam": "HOCUSCROCUS",
+    "crop": [
+      138,
+      132,
+      253,
+      259
+    ],
+    "atlas_parts": 20
+  },
+  "homingthistle": {
+    "pam": "HOMINGTHISTLE",
+    "crop": [
+      123,
+      91,
+      270,
+      268
+    ],
+    "atlas_parts": 21
+  },
+  "hurrikale": {
+    "pam": "HURRIKALE",
+    "crop": [
+      124,
+      83,
+      266,
+      238
+    ],
+    "atlas_parts": 24
+  },
+  "hypnoshroom": {
+    "pam": "HYPNOSHROOM",
+    "crop": [
+      144,
+      113,
+      240,
+      234
+    ],
+    "atlas_parts": 17
+  },
+  "infinut": {
+    "pam": "INFINUT",
+    "crop": [
+      134,
+      79,
+      259,
+      264
+    ],
+    "atlas_parts": 9
+  },
+  "laserbean": {
+    "pam": "LASERBEAN",
+    "crop": [
+      142,
+      81,
+      244,
+      237
+    ],
+    "atlas_parts": 5
+  },
+  "lemon": {
+    "pam": "LEMON",
+    "crop": [
+      128,
+      94,
+      266,
+      253
+    ],
+    "atlas_parts": 10
+  },
+  "magnifying_grass": {
+    "pam": "MAGNIFYING_GRASS",
+    "crop": [
+      142,
+      117,
+      242,
+      242
+    ],
+    "atlas_parts": 4
+  },
+  "magnetshroom": {
+    "pam": "MAGNETSHROOM",
+    "crop": [
+      145,
+      98,
+      258,
+      234
+    ],
+    "atlas_parts": 7
+  },
+  "peanut": {
+    "pam": "PEANUT",
+    "crop": [
+      143,
+      77,
+      233,
+      234
+    ],
+    "atlas_parts": 13
+  },
+  "pepperpult": {
+    "pam": "PEPPERPULT",
+    "crop": [
+      82,
+      75,
+      274,
+      277
+    ],
+    "atlas_parts": 14
+  },
+  "primalrafflesia": {
+    "pam": "PRIMALRAFFLESIA",
+    "crop": [
+      109,
+      143,
+      264,
+      261
+    ],
+    "atlas_parts": 24
+  },
+  "primalsunflower": {
+    "pam": "PRIMALSUNFLOWER",
+    "crop": [
+      128,
+      123,
+      257,
+      262
+    ],
+    "atlas_parts": 25
+  },
+  "puffshroom": {
+    "pam": "PUFFSHROOM",
+    "crop": [
+      154,
+      147,
+      233,
+      236
+    ],
+    "atlas_parts": 9
+  },
+  "shadowshroom": {
+    "pam": "SHADOWSHROOM",
+    "crop": [
+      109,
+      134,
+      265,
+      262
+    ],
+    "atlas_parts": 26
+  },
+  "shrinkingviolet": {
+    "pam": "SHRINKINGVIOLET",
+    "crop": [
+      175,
+      174,
+      223,
+      246
+    ],
+    "atlas_parts": 12
+  },
+  "sunbean": {
+    "pam": "SUNBEAN",
+    "crop": [
+      152,
+      126,
+      232,
+      235
+    ],
+    "atlas_parts": 5
+  },
+  "sunshroom": {
+    "pam": "SUNSHROOM",
+    "crop": [
+      169,
+      183,
+      220,
+      235
+    ],
+    "atlas_parts": 14
+  },
+  "sweetpotato": {
+    "pam": "SWEETPOTATO",
+    "crop": [
+      145,
+      104,
+      250,
+      245
+    ],
+    "atlas_parts": 13
+  },
+  "tanglekelp": {
+    "pam": "TANGLEKELP",
+    "crop": [
+      114,
+      105,
+      293,
+      266
+    ],
+    "atlas_parts": 32
+  },
+  "turkeypult": {
+    "pam": "TURKEYPULT",
+    "crop": [
+      103,
+      121,
+      271,
+      249
+    ],
+    "atlas_parts": 23
+  },
+  "whitemelon": {
+    "pam": "WHITEMELON",
+    "crop": [
+      132,
+      89,
+      266,
+      254
+    ],
+    "atlas_parts": 18
+  },
+  "witchhazel": {
+    "pam": "WITCHHAZEL",
+    "crop": [
+      92,
+      87,
+      302,
+      258
+    ],
+    "atlas_parts": 22
   }
 }

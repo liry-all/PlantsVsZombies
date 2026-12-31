@@ -67,6 +67,7 @@ class AssetBank:
         self.paths.update({kind: runtime / f"zombie_{kind}.png" for kind in ("parrot", "barrel_object", "bull_rider")})
         self.paths.update({f"equipment_{kind}": runtime / f"zombie_{kind}_equipment.png"
                            for kind in ("cone", "tank", "pharaoh", "camel")})
+        self.paths.update({f"tombstone_{stage}": runtime / f"tombstone_{stage}.png" for stage in range(5)})
         self.paths.update({f"blink_{kind}": runtime / f"plant_{kind}_blink.png" for kind in PLANT_ORDER})
         self.paths["mine_unarmed"] = runtime / "plant_potatomine_unarmed.png"
         self._images: dict[str, pygame.Surface | None] = {}

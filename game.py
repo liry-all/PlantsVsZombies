@@ -9,6 +9,7 @@ import pygame
 
 from assets import AssetBank, blit_rooted
 from constants import BG, CELL_H, CELL_W, COLS, DEFAULT_DECK, GRID_H, GRID_X, GRID_Y, GRID_W, HEIGHT, LEVELS, MAX_CARDS, PLANT_ORDER, PLANTS, ROWS, SUN_COLOR, TOP_H, WIDTH, ZOMBIES, ZOMBIE_ARM_THRESHOLD, ZOMBIE_HEAD_THRESHOLD
+from constants import TOMBSTONE_HP
 from models import CombatEffect, Explosion, FallingPart, Plant, Projectile, Sun, Zombie
 from combat import update_plants, update_projectiles
 from selection import SeedSelection
@@ -298,6 +299,8 @@ class Game:
         self.toast_timer = max(0.0, self.toast_timer-dt)
         for kind in self.cooldowns:
             self.cooldowns[kind] = max(0.0, self.cooldowns[kind] - dt)
+        for tomb in self.tombstones.values():
+            tomb.flash = max(0.0, tomb.flash-dt)
         for explosion in self.explosions:
             explosion.age += dt
         self.explosions = [effect for effect in self.explosions if effect.age < effect.duration]
@@ -487,10 +490,7 @@ class Game:
                     pygame.draw.circle(preview, (*PLANTS[self.selected].color, 115), (CELL_W // 2, CELL_H // 2), 25)
                     self.screen.blit(preview, rect.topleft)
         for tomb in self.tombstones.values():
-            pygame.draw.rect(self.screen, (100, 109, 113), tomb.rect, border_radius=21)
-            pygame.draw.rect(self.screen, (62, 70, 74), tomb.rect, 3, border_radius=21)
-            self.text("墓", tomb.rect.center, 26, (190, 200, 190), center=True)
-            pygame.draw.rect(self.screen, (230, 180, 85), (tomb.rect.left, tomb.rect.top-5, round(tomb.rect.width*tomb.hp/180), 4))
+            self.draw_tombstone(tomb)
         for plant in self.plants.values():
             self.draw_plant(plant)
         for zombie in self.zombies:
@@ -581,6 +581,25 @@ class Game:
         self.button(pause_rect, "", self.paused)
         self.assets.draw_thumbnail(self.screen, "pause_icon", pygame.Rect(1141, 27, 30, 30), alpha=255)
         self.text("继续" if self.paused else "暂停", (1178, 31), 18, center=False, bold=True)
+
+    def draw_tombstone(self, tomb) -> None:
+        rect = tomb.rect
+        destination = pygame.Rect(0, 0, rect.width+12, rect.height+12)
+        destination.midbottom = rect.midbottom
+        pygame.draw.ellipse(self.screen, (64, 102, 48), (rect.left-2, rect.bottom-11, rect.width+4, 14))
+        image = self.assets.thumbnail(f"tombstone_{tomb.damage_stage}", destination.size)
+        if image is None:
+            pygame.draw.rect(self.screen, (100, 109, 113), rect, border_radius=21)
+            pygame.draw.rect(self.screen, (62, 70, 74), rect, 3, border_radius=21)
+            self.text("墓", rect.center, 26, (190, 200, 190), center=True)
+        else:
+            if tomb.flash > 0:
+                image = image.copy()
+                image.fill((90, 75, 55, 0), special_flags=pygame.BLEND_RGB_ADD)
+            self.screen.blit(image, destination)
+        ratio = max(0.0, min(1.0, tomb.hp/TOMBSTONE_HP))
+        pygame.draw.rect(self.screen, (61, 63, 45), (rect.left, destination.top-6, rect.width, 4))
+        pygame.draw.rect(self.screen, (230, 180, 85), (rect.left, destination.top-6, round(rect.width*ratio), 4))
 
     def draw_plant(self, plant: Plant) -> None:
         rect = plant.rect
@@ -764,6 +783,11 @@ class Game:
             x, y = effect.points[0]
             for offset in (-24, 0, 24):
                 pygame.draw.line(self.screen, (240, 235, 165), (x+offset, y), (x+offset, y-20), 3)
+        elif effect.kind == "fume":
+            center = effect.points[0]
+            for radius in (18, 34, 50):
+                pygame.draw.circle(self.screen, (190, 135, 225), center,
+                                   max(1, round(radius * (0.55 + progress))), 3)
         else:
             center = effect.points[0]
             color = (155, 225, 255) if effect.kind == "ice_splash" else (210, 240, 120)

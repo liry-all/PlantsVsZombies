@@ -11,6 +11,7 @@ GRID_W, GRID_H = COLS * CELL_W, ROWS * CELL_H
 TOP_H = 122
 SUN_COLOR = (255, 213, 74)
 SUN_SIZE = 64
+TOMBSTONE_HP = 180
 ZOMBIE_ARM_THRESHOLD = 0.30
 ZOMBIE_HEAD_THRESHOLD = 0.10
 MAX_CARDS = 8
@@ -55,6 +56,97 @@ PLANTS = {
     "lightningreed": PlantSpec("闪电芦苇", 125, 6.0, 100, damage=22, shoot_interval=1.2, color=(170, 175, 245), short="电", description="攻击前方邻近三行目标，向附近敌人连锁，最多 3 只。", mechanic="lightning"),
     "squash": PlantSpec("窝瓜", 50, 15.0, 150, damage=500, color=(125, 180, 80), short="砸", description="发现本行附近敌人后跃起，落地砸击并消失。", mechanic="squash"),
 }
+
+# Additional cards represented by the plant1/plant2 resources shipped with the
+# supplied APK.  They use the same compact PlantSpec model as the first 18
+# cards.  Several plants share a mechanic intentionally: this keeps every card
+# playable while allowing their visuals and balance to be refined independently.
+def _extra(name, cost, cooldown, hp, damage=0, shoot_interval=0.0,
+           mechanic="block", splash=0, slow_duration=0.0, produce_interval=0.0,
+           color=(95, 180, 95), short="+"):
+    return PlantSpec(name, cost, cooldown, hp, damage=damage,
+                     shoot_interval=shoot_interval, splash=splash,
+                     slow_duration=slow_duration, produce_interval=produce_interval,
+                     color=color, short=short,
+                     description=f"{name}（APK 资源接入卡）", mechanic=mechanic)
+
+
+_EXTENDED_PLANTS = {
+    # plant1 cards
+    "cactus": _extra("仙人掌", 125, 6.0, 120, 24, 1.35, "pea", color=(82, 175, 95), short="刺"),
+    "citron": _extra("柠檬", 200, 8.0, 140, 90, 2.8, "pea", color=(210, 205, 70), short="柠"),
+    "coconutcannon": _extra("椰子加农炮", 400, 12.0, 180, 240, 5.0, "bomb", 1, color=(150, 105, 60), short="炮"),
+    "garlic": _extra("大蒜", 50, 8.0, 260, color=(235, 235, 205), short="蒜"),
+    "grapeshot": _extra("葡萄炸弹", 150, 18.0, 90, 150, mechanic="bomb", splash=1, color=(125, 65, 170), short="葡"),
+    "gravebuster": _extra("墓碑吞噬者", 75, 10.0, 120, mechanic="gravebuster", color=(120, 85, 145), short="墓"),
+    "jalapeno": _extra("火爆辣椒", 125, 18.0, 80, 220, mechanic="rowbomb", color=(235, 70, 40), short="辣"),
+    "kernalpult": _extra("玉米投手", 100, 5.0, 125, 35, 2.2, "lob", color=(235, 195, 65), short="玉"),
+    "primalpeashooter": _extra("原始豌豆射手", 175, 6.0, 150, 42, 1.5, "pea", color=(60, 165, 80), short="原"),
+    "primalpotatomine": _extra("原始土豆地雷", 50, 14.0, 125, 520, mechanic="mine", color=(180, 130, 75), short="原"),
+    "primalwallnut": _extra("原始坚果", 75, 14.0, 700, mechanic="block", color=(150, 95, 55), short="原"),
+    "splitpea": _extra("分裂豌豆", 125, 6.0, 120, 20, 1.4, "split", color=(95, 190, 80), short="分"),
+    "starfruit": _extra("杨桃", 125, 6.0, 120, 18, 1.55, "star", color=(235, 190, 50), short="星"),
+    "torchwood": _extra("火炬木", 175, 8.0, 320, mechanic="block", color=(165, 100, 55), short="炬"),
+    "spikerock": _extra("地刺王", 250, 8.0, 220, 34, 0.65, "spikes", color=(95, 125, 65), short="王"),
+    "electricblueberry": _extra("电能蓝莓", 150, 8.0, 110, 120, 2.4, "lightning", color=(100, 150, 235), short="电"),
+    "pumpkin": _extra("南瓜头", 125, 10.0, 520, mechanic="block", color=(220, 125, 45), short="南"),
+    "vamporcini": _extra("吸血菇", 150, 7.0, 110, 28, 1.25, "fume", color=(145, 75, 150), short="吸"),
+    "turnip": _extra("芜菁", 50, 7.0, 100, 22, 1.6, "pea", color=(170, 110, 205), short="芜"),
+    "springbean": _extra("弹簧豆", 50, 8.0, 120, 80, 1.8, "punch", color=(80, 170, 145), short="弹"),
+    "toadstool": _extra("蟾蜍菇", 125, 7.0, 115, 30, 1.4, "fume", color=(120, 100, 160), short="蟾"),
+    "thymewarp": _extra("时空草", 75, 12.0, 100, mechanic="slowrow", slow_duration=3, color=(120, 190, 190), short="时"),
+    "winterrambutan": _extra("冰荔枝", 175, 8.0, 125, 50, 2.0, "winter", splash=1, slow_duration=4, color=(120, 205, 235), short="冰"),
+    "wintersweet": _extra("冬美人", 150, 7.0, 120, 30, 1.35, "ice", slow_duration=4, color=(125, 210, 235), short="冬"),
+    "wizardthorns": _extra("巫师荆棘", 175, 7.0, 130, 32, 1.5, "pea", color=(120, 90, 175), short="巫"),
+    "agave": _extra("龙舌兰", 125, 6.0, 140, 35, 1.5, "fire", color=(100, 180, 105), short="龙"),
+    "akee": _extra("阿开木", 150, 7.0, 120, 26, 1.5, "split", color=(210, 125, 55), short="阿"),
+    "bamboo": _extra("竹笋", 100, 6.0, 150, 30, 0.65, "punch", color=(85, 165, 90), short="竹"),
+    "peapod": _extra("豌豆荚", 125, 7.0, 150, 24, 1.15, "gatling", color=(70, 175, 85), short="荚"),
+    # plant2 cards
+    "acorn": _extra("橡果", 100, 6.0, 130, 28, 1.5, "pea", color=(150, 105, 60), short="橡"),
+    "applemortar": _extra("苹果迫击炮", 200, 8.0, 140, 75, 2.6, "lob", color=(215, 70, 65), short="苹"),
+    "banana": _extra("香蕉", 125, 8.0, 100, 180, mechanic="bomb", splash=1, color=(245, 215, 75), short="蕉"),
+    "bitpeashooter": _extra("小喷豆", 75, 5.0, 110, 18, 1.0, "pea", color=(80, 180, 100), short="小"),
+    "blowver": _extra("三叶草", 75, 10.0, 100, 90, mechanic="rowbomb", color=(80, 190, 100), short="风"),
+    "bowlingbulb": _extra("保龄球茎", 175, 7.0, 130, 55, 1.8, "lob", color=(95, 175, 95), short="球"),
+    "bramble": _extra("荆棘", 125, 7.0, 180, 28, 0.7, "spikes", color=(100, 150, 80), short="棘"),
+    "buttercup": _extra("黄油花", 100, 7.0, 120, 24, 0.7, "punch", color=(245, 215, 80), short="黄"),
+    "caulipower": _extra("花椰菜", 150, 8.0, 130, 55, 2.4, "fume", color=(215, 235, 200), short="椰"),
+    "chardguard": _extra("甜菜护卫", 100, 8.0, 420, mechanic="block", color=(175, 75, 100), short="卫"),
+    "chomper": _extra("大嘴花", 150, 7.0, 180, 180, 2.2, "punch", color=(110, 180, 95), short="咬"),
+    "cobcannon": _extra("玉米加农炮", 500, 14.0, 220, 300, mechanic="bomb", splash=2, color=(235, 195, 75), short="炮"),
+    "dandelion": _extra("蒲公英", 125, 6.0, 115, 20, 1.3, "star", color=(235, 220, 105), short="蒲"),
+    "electriccurrant": _extra("电击醋栗", 150, 7.0, 125, 38, 1.3, "lightning", color=(155, 130, 235), short="醋"),
+    "firepeashooter": _extra("火焰豌豆射手", 175, 6.0, 125, 34, 1.4, "firepea", color=(235, 100, 50), short="焰"),
+    "fumeshroom": _extra("烟雾菇", 125, 7.0, 110, 38, 1.3, "fume", color=(150, 105, 180), short="烟"),
+    "gatlingpea": _extra("机枪豌豆", 350, 9.0, 125, 18, 1.35, "gatling", color=(65, 160, 75), short="机"),
+    "ghostpepper": _extra("鬼椒", 125, 8.0, 90, 180, mechanic="bomb", splash=1, color=(170, 85, 210), short="鬼"),
+    "guacodile": _extra("鳄梨", 125, 7.0, 150, 32, 1.4, "pea", color=(100, 180, 95), short="鳄"),
+    "hocuscrocus": _extra("魔术菇", 150, 8.0, 115, 60, 2.0, "fume", color=(120, 95, 180), short="魔"),
+    "homingthistle": _extra("追踪蓟", 175, 7.0, 120, 35, 1.4, "pea", color=(95, 170, 115), short="追"),
+    "hurrikale": _extra("寒风草", 100, 10.0, 100, 45, mechanic="slowrow", slow_duration=4, color=(110, 195, 225), short="风"),
+    "hypnoshroom": _extra("迷惑菇", 125, 9.0, 110, 45, 1.5, "punch", color=(185, 120, 190), short="惑"),
+    "infinut": _extra("无限坚果", 125, 12.0, 500, mechanic="block", color=(155, 110, 70), short="无"),
+    "laserbean": _extra("激光豆", 200, 8.0, 120, 45, 1.8, "rowbeam", color=(100, 220, 180), short="激"),
+    "lemon": _extra("柠檬", 200, 8.0, 140, 90, 2.8, "pea", color=(220, 205, 70), short="柠"),
+    "magnifying_grass": _extra("放大草", 50, 5.0, 100, 120, 2.0, "pea", color=(90, 210, 120), short="放"),
+    "magnetshroom": _extra("磁力菇", 100, 8.0, 110, 40, 1.7, "lightning", color=(155, 105, 180), short="磁"),
+    "peanut": _extra("花生", 150, 7.0, 180, 24, 1.3, "split", color=(185, 130, 75), short="花"),
+    "pepperpult": _extra("辣椒投手", 125, 6.0, 125, 50, 2.2, "lob", color=(235, 90, 50), short="椒"),
+    "primalrafflesia": _extra("原始拉菲草", 125, 8.0, 130, 35, 1.6, "fume", color=(115, 170, 95), short="原"),
+    "primalsunflower": _extra("原始向日葵", 75, 6.0, 120, produce_interval=5.5, mechanic="sun", color=(240, 190, 55), short="原"),
+    "puffshroom": _extra("小喷菇", 0, 5.0, 90, 20, 1.2, "pea", color=(170, 125, 180), short="喷"),
+    "shadowshroom": _extra("暗影菇", 100, 7.0, 110, 42, 1.4, "fume", color=(90, 75, 135), short="暗"),
+    "shrinkingviolet": _extra("缩小紫罗兰", 100, 10.0, 100, 35, mechanic="slowrow", slow_duration=5, color=(165, 105, 200), short="缩"),
+    "sunbean": _extra("阳光豆", 50, 7.0, 100, produce_interval=6.5, mechanic="sun", color=(235, 200, 65), short="豆"),
+    "sunshroom": _extra("阳光菇", 25, 6.0, 100, produce_interval=6.0, mechanic="sun", color=(215, 175, 65), short="菇"),
+    "sweetpotato": _extra("甜薯", 100, 9.0, 360, mechanic="block", color=(205, 125, 95), short="薯"),
+    "tanglekelp": _extra("缠绕海藻", 100, 8.0, 100, 180, mechanic="squash", color=(65, 155, 130), short="藻"),
+    "turkeypult": _extra("火鸡投手", 200, 8.0, 130, 70, 2.4, "lob", color=(190, 95, 65), short="鸡"),
+    "whitemelon": _extra("白瓜投手", 400, 10.0, 145, 95, 3.0, "winter", splash=1, slow_duration=4, color=(205, 235, 190), short="白"),
+    "witchhazel": _extra("女巫榛果", 150, 8.0, 115, 45, 1.8, "pea", color=(135, 100, 180), short="巫"),
+}
+PLANTS.update(_EXTENDED_PLANTS)
 PLANT_ORDER = tuple(PLANTS)
 DEFAULT_DECK = ("sunflower", "peashooter", "wallnut", "cherry", "snowpea", "potatomine", "spikeweed", "repeater")
 
@@ -86,12 +178,12 @@ ZOMBIES = {
     "pharaoh": ZombieSpec("法老僵尸", 600, 12, 28, 1.2, (195, 165, 80), 40, ability="sarcophagus", armor=400, description="石棺破坏后加速前进，需持续输出。"),
     "barrel": ZombieSpec("滚桶僵尸", 300, 17, 30, 1.3, (145, 105, 75), 30, ability="barrel", description="推桶阻挡伤害；桶被打破后释放两只小鬼。"),
     "excavator": ZombieSpec("铲子僵尸", 250, 20, 25, 1.2, (175, 150, 95), 28, ability="shovel", description="铲子挡住正面豌豆，投手、火焰和背后攻击可克制。"),
-    "gargantuar": ZombieSpec("巨人僵尸", 1100, 12, 300, 2.0, (135, 145, 120), 80, ability="giant", size=(100, 100), sprite_size=(155, 170), description="挥锤重击植物，半血后向后排投掷一只小鬼。"),
+    "gargantuar": ZombieSpec("巨人僵尸", 1100, 12, 300, 2.0, (135, 145, 120), 80, ability="giant", size=(100, 100), sprite_size=(155, 170), description="挥锤重击植物，半血后向左侧第三列投掷一只小鬼。"),
     "captain": ZombieSpec("海盗船长", 240, 18, 24, 1.1, (130, 115, 140), 30, ability="parrot", description="派鹦鹉飞向植物，鹦鹉可被攻击拦截。"),
-    "cannon": ZombieSpec("海盗加农炮", 420, 10, 32, 1.4, (100, 120, 135), 40, ability="cannon", size=(92, 72), sprite_size=(130, 110), description="进入草坪后定期向中后排发射小鬼。"),
+    "cannon": ZombieSpec("海盗加农炮", 420, 10, 32, 1.4, (100, 120, 135), 40, ability="cannon", size=(92, 72), sprite_size=(130, 110), description="进入草坪后依次向左侧第三、四、五列发射小鬼。"),
     "prospector": ZombieSpec("淘金僵尸", 190, 20, 22, 1.0, (180, 130, 85), 25, ability="dynamite", description="引爆炸药跃到后排，再向右进攻；寒冰可熄灭引信。"),
     "camel": ZombieSpec("骆驼僵尸", 260, 18, 20, 1.15, (180, 155, 90), 22, ability="camel", armor=110, description="三只举牌僵尸成组出现，木牌破坏后露出身体。"),
-    "bull": ZombieSpec("公牛骑士", 500, 30, 90, 1.3, (150, 120, 85), 45, ability="bull", size=(105, 72), sprite_size=(150, 120), description="受伤后冲锋并抛出骑手，地刺可阻止冲锋。"),
+    "bull": ZombieSpec("公牛骑士", 500, 30, 90, 1.3, (150, 120, 85), 45, ability="bull", size=(105, 72), sprite_size=(150, 120), description="受伤后冲锋并向左侧第三列抛出骑手，地刺可阻止冲锋。"),
     "tombraiser": ZombieSpec("墓碑召唤者", 350, 12, 30, 1.25, (90, 100, 115), 30, ability="tomb", description="定期在空格召出墓碑，阻挡直射；可用铲子清除。"),
 }
 

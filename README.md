@@ -2,7 +2,7 @@
 
 这是一个使用 Python + Pygame 编写、可离线运行的 Windows 横向塔防游戏。它实现了“选择植物卡牌 → 点击 5×9 草坪种植 → 攻击和收集阳光 → 波次结算”的核心流程，并提供 3 个递增难度关卡。
 
-当前工程包含 18 种植物、17 种僵尸、开局选卡、僵尸图鉴、主菜单、关卡选择、设置、可缩放窗口、阳光生产和收集、卡牌冷却、铲除、暂停、重开以及胜利/失败结算。运行时读取 `assets/runtime` 中的单帧 PNG 和预先导出的僵尸动作帧；动作图按帧裁剪，缺少素材时自动回退到静态图片或 Pygame 占位图形。
+当前工程包含 89 种植物、17 种僵尸、开局选卡、僵尸图鉴、主菜单、关卡选择、设置、可缩放窗口、阳光生产和收集、卡牌冷却、铲除、暂停、重开以及胜利/失败结算。选卡界面按 18 张一页分页显示全部植物。运行时读取 `assets/runtime` 中的单帧 PNG 和预先导出的僵尸动作帧；动作图按帧裁剪，缺少素材时自动回退到静态图片或 Pygame 占位图形。
 
 ## 运行
 
@@ -15,13 +15,13 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-进入关卡后，先从全部 18 种植物中选择 **1～8 张**出战卡牌。默认预选推荐阵容；点击植物添加/移除，也可点击下方已选卡槽移除，或点“清空”重新搭配。悬停查看植物说明；点击“开始战斗”或按 `Enter` 开始。选卡期间波次和阳光计时尚未开始。
+进入关卡后，先从全部 89 种植物中选择 **1～8 张**出战卡牌。默认预选推荐阵容；点击植物添加/移除，也可点击下方已选卡槽移除，或点“清空”重新搭配。选卡界面顶部的上一页/下一页按钮用于浏览全部卡牌。悬停查看植物说明；点击“开始战斗”或按 `Enter` 开始。选卡期间波次和阳光计时尚未开始。
 
 鼠标点击卡牌后点击草坪种植；每次成功种植后自动取消选中，需要重新点击卡牌。点击掉落的阳光收集资源，每个阳光价值 100。快捷键为 `P` 暂停/继续、`R` 按当前阵容重开、`S` 铲子、`Esc` 返回菜单、`1`-`8` 按出战卡槽顺序选择植物。暂停期间无法种植、铲除或收集阳光。结算界面可“重新挑战”“返回菜单”或“重新选卡”。
 
 ## 植物与能力
 
-所有 14 种新增植物均已接入用户提供的本地 PAM 和 PNG 图集重组出的角色素材；卡牌、种植预览和草坪角色共用单独 PNG，不会显示整张图集。玩法数值是本项目的可调整配置，并非从安卓程序完整恢复的原版数值。
+所有 71 种新增植物均已接入用户提供的 plant1/plant2 本地 PAM 和 PNG 图集重组出的角色素材；卡牌、种植预览和草坪角色共用单独 PNG，不会显示整张图集。玩法数值是本项目的可调整配置，并非从安卓程序完整恢复的原版数值。
 
 | 植物 | 阳光 | 当前能力 |
 | --- | ---: | --- |
@@ -88,6 +88,10 @@ python main.py
 
 墓碑占用格子并阻挡直射，可以用子弹击碎，也可以用铲子直接清除。墓碑本身不阻止胜利结算。飞行中的小鬼不受地刺、地雷或拳击伤害；降落后加入普通战斗。所有召唤物统一参与清理和胜负判断，死亡奖励只结算一次。
 
+墓碑现使用本地埃及墓碑原型，包含完整与四级破损外观，按 80%、60%、40%、20% 血量切换，并显示受击闪亮。所有状态使用同一画布和脚底位置，破损后的变矮效果保留。重建素材可执行 `python tools/build_tombstone_sprites.py`（需要本地埃及图集、PAM 和 Pillow）；游戏直接读取 `assets/runtime/tombstone_*.png`，无需原始资源。
+
+发射小鬼的最近落点为从左侧数第三列：巨人和公牛骑手落在同一行第三列，加农炮三次依次落在同一行第三、第四、第五列。飞行时间为 1.2 秒，实际飞行距离随发射者的位置变化。
+
 第一关加入路障、旗帜和骆驼；第二关引入太阳神、探险家、法老、滚桶、铲子和墓碑；第三关包含全部 17 种。波次按配置轮换类型，保证每种都实际出场，行号由固定种子的随机数决定。“每波组数”不含额外召唤物，骆驼每组为三只。
 
 中文界面使用明确的 CJK 字体文件加载顺序：项目内 `assets/fonts`，然后 Windows 的 `msyh.ttc`、`simhei.ttf`、`Deng.ttf` 和 `NotoSansSC-VF.ttf`。这样不会因为 Arial 不支持中文而显示方框；如果是精简版 Windows，请安装任意可用的中文字体后再运行。
@@ -117,7 +121,7 @@ python tools\build_plant_sprites.py
 
 `build_ui_icons.ps1` 需要先把 `uicommon.rsb.smf` 解包，并将 `RESOURCESUICOMMON.RTON` 解码为同目录下的 `RESOURCESUICOMMON.json`；当前工程已经包含这些中间文件和三个已解码的 HUD 图集 PNG。
 
-`build_plant_sprites.py` 使用本地 PopStudio 控制台将 14 种植物的 PAM 转成 JSON，再按资源索引、父子层级、注册点、颜色和透明度合成默认外观；隐藏可选饰品和护甲。土豆地雷先顺序应用主时间轴增量，找到 `idle` 状态，并额外导出未武装外观。输出 `plant_*.png`、`plant_*_blink.png`、`plant_potatomine_unarmed.png` 及 `extra_plants.json`。仅重新导出时需要安装 Pillow；游戏直接使用现成 PNG，依赖仍只有 Pygame。
+`build_plant_sprites.py` 使用本地 PopStudio 控制台将 plant1/plant2 中的 85 个 PAM（14 个原有扩展植物和 71 个新增植物）转成 JSON，再按资源索引、父子层级、注册点、颜色和透明度合成默认外观；基础四种植物仍由基础素材导出流程提供。土豆地雷先顺序应用主时间轴增量，找到 `idle` 状态，并额外导出未武装外观。输出 `plant_*.png`、`plant_*_blink.png`、`plant_potatomine_unarmed.png` 及 `extra_plants.json`。仅重新导出时需要安装 Pillow；游戏直接使用现成 PNG，依赖仍只有 Pygame。
 
 2026-12-31 已修复角色重组错误：早期脚本将 PAM 子动画引用误当成图片索引，并遗漏图片的注册点变换，导致取错部件、器官错位及装饰叠加。现在按嵌套层级合成默认外观，正确继承变换、颜色和透明度，并隐藏可选饰品及异常状态。卡牌、草坪和种植预览使用同一套修正后的角色图，正常角色以不透明颜色绘制。植物通过 `idle` 首帧和闭眼变体实现程序摇摆、眨眼。
 
@@ -141,7 +145,7 @@ python tools/verify_zombie_damage.py
 python tools\verify_runtime_assets.py
 ```
 
-脚本会检查 35 张主要角色图（18 植物、17 僵尸）、4 张 HUD 图片的加载，以及选择卡牌、扣除阳光、占用格子和冷却限制，并生成 `artifacts/asset_review/plants.png`、`artifacts/asset_review/playfield.png`。
+脚本会检查 106 张主要角色图（89 植物、17 僵尸）、4 张 HUD 图片的加载，以及选择卡牌、扣除阳光、占用格子和冷却限制，并生成 `artifacts/asset_review/all_plants.png`、`artifacts/asset_review/expanded_battle.png`。
 
 `python tools/verify_zombie_roster.py` 检查新增僵尸的全部装备/伤残动作、护甲外观、血量阈值、偷阳光返还、挡伤方向、破桶召唤、寒冰灭火、淘金跳跃反向进攻、巨人重击/投掷、公牛冲锋/骑手、加农炮有限召唤、鹦鹉拦截救回植物、墓碑占格/清除、三关类型覆盖、暂停重开和结算，并生成 `zombie_roster.png` 和 `zombie_roster_battle.png`。原动画/掉落验证器保留普通和快速僵尸的完整逐帧回归检查，其余类型由新增验证器覆盖。
 
@@ -151,7 +155,7 @@ python tools\verify_runtime_assets.py
 python tools\verify_plant_roster.py
 ```
 
-该验证覆盖 18 种植物的卡牌与种植、选卡数量限制/移除/确认、资源和冷却、暂停/重开、缩放鼠标坐标、14 种新增能力的目标/范围/时机、减速恢复、回旋镖往返命中，以及三关完整自然刷怪后的胜利结算、失败和重新选卡流程。关卡测试使用预先部署的固定防线，属于离屏集成验证，不代表完整的经济平衡或人工试玩。输出 `artifacts/asset_review/seed_selection.png`、`all_plants.png`、`expanded_battle.png`。本机使用 Anaconda Python 3.9.18 + Pygame 2.6.1 验证。
+该验证覆盖 89 种植物的卡牌与种植、分页选卡数量限制/移除/确认、资源和冷却、暂停/重开、缩放鼠标坐标、范围/投射/减速/生产等植物能力，以及三关完整自然刷怪后的胜利结算、失败和重新选卡流程。关卡测试使用预先部署的固定防线，属于离屏集成验证，不代表完整的经济平衡或人工试玩。输出 `artifacts/asset_review/seed_selection.png`、`all_plants.png`、`expanded_battle.png`。本机使用 Anaconda Python 3.9.18 + Pygame 2.6.1 验证。
 
 ## 打包 Windows exe
 
@@ -177,7 +181,7 @@ constants.py                   关卡、植物和僵尸配置
 assets.py                      PNG 资源加载和缓存
 assets/pvz2_extracted/         PopStudio 导出的本地参考素材
 tools/extract_pvz2_assets.ps1  资源批量导出脚本
-tools/build_plant_sprites.py   14 种新增植物的 PAM 重组导出
+tools/build_plant_sprites.py   89 种植物的 PAM 重组导出
 tools/verify_plant_roster.py   选卡、能力和三关集成验证
 tools/build_zombie_roster.py  全部僵尸、装备与动作导出
 tools/verify_zombie_roster.py 新增僵尸专项集成验证

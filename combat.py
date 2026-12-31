@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 import pygame
 
 from constants import CELL_H, CELL_W, COLS, GRID_X, GRID_Y, GRID_W, ROWS
-from models import CombatEffect, Explosion, Plant, Projectile, Sun, Zombie
+from models import CombatEffect, Explosion, Plant, Projectile, Sun, Tombstone, Zombie
 from enemies import receive_damage
 
 if TYPE_CHECKING:
@@ -23,6 +23,8 @@ def hit(target, amount, slow=0, source="area", direction=1):
         damage(target, amount, slow, source, direction)
     elif target.hp > 0:
         target.hp -= amount
+        if isinstance(target, Tombstone):
+            target.flash = 0.16
 
 
 def predicted_speed(target):
@@ -42,12 +44,14 @@ def forward_targets(game: Game, plant: Plant, rows=None):
                   key=lambda z: z.x)
 
 
-def fire_pea(game: Game, plant: Plant, row: int):
+def fire_pea(game: Game, plant: Plant, row: int, direction: int = 1):
     icy = plant.spec.mechanic == "ice"
+    fire = plant.spec.mechanic == "firepea"
     game.projectiles.append(Projectile(
         row, plant.rect.right, GRID_Y+row*CELL_H+46, plant.spec.damage,
-        kind="ice" if icy else "pea", color=(140, 225, 255) if icy else (150, 235, 95),
-        slow_duration=plant.spec.slow_duration))
+        kind="ice" if icy else "firepea" if fire else "reverse_pea" if direction < 0 else "pea",
+        color=(140, 225, 255) if icy else (255, 120, 45) if fire else (150, 235, 95),
+        slow_duration=plant.spec.slow_duration, direction=direction))
     plant.attack_flash = 0.2
 
 
@@ -62,7 +66,7 @@ def bomb(game: Game, plant: Plant):
             hit(zombie, plant.spec.damage)
     for cell, tomb in list(game.tombstones.items()):
         if blast.colliderect(tomb.rect):
-            tomb.hp -= plant.spec.damage
+            hit(tomb, plant.spec.damage)
             if tomb.hp <= 0:
                 game.tombstones.pop(cell, None)
     game.explosions.append(Explosion(blast))
@@ -99,7 +103,7 @@ def update_plants(game: Game, dt: float):
                 game.plants.pop((plant.row, plant.col), None)
         elif plant.timer <= 0:
             targets = []
-            if mechanic in ("pea", "ice", "double", "three"):
+            if mechanic in ("pea", "ice", "firepea", "double", "three"):
                 rows = range(max(0, plant.row-1), min(ROWS, plant.row+2)) if mechanic == "three" else (plant.row,)
                 tomb_ahead = any(t.row in rows and t.rect.left >= plant.rect.right for t in game.tombstones.values())
                 if forward_targets(game, plant, rows) or tomb_ahead:
@@ -107,6 +111,27 @@ def update_plants(game: Game, dt: float):
                         fire_pea(game, plant, row)
                     if mechanic == "double":
                         plant.burst_remaining, plant.burst_timer = 1, 0.16
+                    plant.timer = spec.shoot_interval
+            elif mechanic == "split":
+                ahead = forward_targets(game, plant)
+                behind = [z for z in game.zombies if z.hp > 0 and z.row == plant.row
+                          and z.rect.centerx < plant.rect.left]
+                if ahead or behind:
+                    if ahead:
+                        fire_pea(game, plant, plant.row)
+                    if behind:
+                        fire_pea(game, plant, plant.row, direction=-1)
+                    plant.timer = spec.shoot_interval
+            elif mechanic == "star":
+                star_rows = range(max(0, plant.row-2), min(ROWS, plant.row+3))
+                if forward_targets(game, plant, star_rows):
+                    for row in star_rows:
+                        fire_pea(game, plant, row)
+                    plant.timer = spec.shoot_interval
+            elif mechanic == "gatling":
+                if forward_targets(game, plant):
+                    fire_pea(game, plant, plant.row)
+                    plant.burst_remaining, plant.burst_timer = 2, 0.14
                     plant.timer = spec.shoot_interval
             elif mechanic in ("lob", "melon", "winter"):
                 targets = forward_targets(game, plant)
@@ -164,6 +189,45 @@ def update_plants(game: Game, dt: float):
                     top, bottom = GRID_Y+min(rows)*CELL_H, GRID_Y+(max(rows)+1)*CELL_H
                     game.combat_effects.append(CombatEffect("fire", [(left, top), (min(right, GRID_X+GRID_W), bottom)], duration=0.4))
                     plant.attack_flash, plant.timer = 0.35, spec.shoot_interval
+            elif mechanic == "fume":
+                targets = [z for z in game.zombies+game.parrots if z.hp > 0 and abs(z.row-plant.row) <= 1
+                           and plant.rect.left-20 <= z.rect.centerx <= plant.rect.right+CELL_W*1.4]
+                if targets:
+                    for z in targets:
+                        hit(z, spec.damage)
+                    game.combat_effects.append(CombatEffect("fume", [plant.rect.center], duration=0.35))
+                    plant.attack_flash, plant.timer = 0.25, spec.shoot_interval
+            elif mechanic == "rowbeam":
+                targets = [z for z in game.zombies+game.parrots if z.hp > 0 and z.row == plant.row]
+                if targets:
+                    for z in targets:
+                        hit(z, spec.damage)
+                    game.combat_effects.append(CombatEffect("fire", [(plant.rect.left, plant.rect.top),
+                                                                       (GRID_X+GRID_W, plant.rect.bottom)], duration=0.28))
+                    plant.attack_flash, plant.timer = 0.3, spec.shoot_interval
+            elif mechanic == "rowbomb":
+                targets = [z for z in game.zombies+game.parrots if z.hp > 0 and z.row == plant.row]
+                if targets:
+                    for z in targets:
+                        hit(z, spec.damage)
+                    blast = pygame.Rect(GRID_X, GRID_Y+plant.row*CELL_H, GRID_W, CELL_H)
+                    game.explosions.append(Explosion(blast, duration=0.55))
+                    game.plants.pop((plant.row, plant.col), None)
+            elif mechanic == "slowrow":
+                targets = [z for z in game.zombies+game.parrots if z.hp > 0 and z.row == plant.row]
+                if targets:
+                    for z in targets:
+                        hit(z, spec.damage, spec.slow_duration)
+                    game.combat_effects.append(CombatEffect("ice_splash", [(GRID_X+GRID_W//2, GRID_Y+plant.row*CELL_H+CELL_H//2)], duration=0.45))
+                    plant.timer = spec.shoot_interval or 5.0
+            elif mechanic == "gravebuster":
+                tombs = [t for t in game.tombstones.values() if t.row == plant.row]
+                if tombs:
+                    target = min(tombs, key=lambda t: abs(t.col-plant.col))
+                    target.hp = 0
+                    cleanup_tombs(game)
+                    game.explosions.append(Explosion(target.rect, duration=0.3))
+                    game.plants.pop((plant.row, plant.col), None)
             elif mechanic == "lightning":
                 targets = forward_targets(game, plant, range(max(0, plant.row-1), min(ROWS, plant.row+2)))
                 if targets:
@@ -220,7 +284,7 @@ def update_projectiles(game: Game, dt: float):
                 game.projectiles.remove(projectile)
             continue
         old_x = projectile.x
-        direction = -1 if projectile.returning else 1
+        direction = -1 if projectile.returning else projectile.direction
         projectile.x += projectile.speed*dt*direction
         limit = GRID_X+GRID_W+45
         if projectile.kind == "boomerang":
@@ -253,6 +317,6 @@ def update_projectiles(game: Game, dt: float):
                     if z is not primary and abs(z.row-primary.row) <= 1 and abs(z.rect.centerx-primary.rect.centerx) < CELL_W*1.2:
                         hit(z, projectile.damage//2, projectile.slow_duration)
             game.projectiles.remove(projectile)
-        elif projectile.x > limit+80 or projectile.age > 10:
+        elif projectile.x > limit+80 or projectile.x < GRID_X-80 or projectile.age > 10:
             game.projectiles.remove(projectile)
     cleanup_tombs(game)

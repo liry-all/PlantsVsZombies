@@ -15,6 +15,16 @@ class SeedSelection:
     def __init__(self, deck=DEFAULT_DECK):
         self.selected = list(deck)
         self.focus = self.selected[0] if self.selected else PLANT_ORDER[0]
+        self.page = 0
+        self.page_size = 18
+
+    @property
+    def page_count(self):
+        return max(1, (len(PLANT_ORDER) + self.page_size - 1) // self.page_size)
+
+    def visible_plants(self):
+        start = self.page * self.page_size
+        return PLANT_ORDER[start:start + self.page_size]
 
     @staticmethod
     def card_rect(index):
@@ -40,10 +50,16 @@ class SeedSelection:
             self.selected.clear()
             game.show_toast("已清空，请选择 1～8 张植物卡牌")
             return
+        if pygame.Rect(575, 25, 72, 44).collidepoint(pos):
+            self.page = max(0, self.page - 1)
+            return
+        if pygame.Rect(655, 25, 72, 44).collidepoint(pos):
+            self.page = min(self.page_count - 1, self.page + 1)
+            return
         if self.start_rect().collidepoint(pos):
             game.start_battle()
             return
-        for index, kind in enumerate(PLANT_ORDER):
+        for index, kind in enumerate(self.visible_plants()):
             if self.card_rect(index).collidepoint(pos):
                 self.focus = kind
                 if kind in self.selected:
@@ -67,9 +83,12 @@ class SeedSelection:
                             (pygame.Rect(1110, 25, 130, 44), "返回")):
             game.button(rect, label)
         game.text("点击卡牌添加或移除；下方顺序对应战斗快捷键 1～8。最多带 8 张，可少带。", (36, 91), 20, (185, 204, 194))
-        hovered = next((kind for i, kind in enumerate(PLANT_ORDER)
+        hovered = next((kind for i, kind in enumerate(self.visible_plants())
                         if self.card_rect(i).collidepoint(game.last_mouse)), None)
-        for index, kind in enumerate(PLANT_ORDER):
+        game.button(pygame.Rect(575, 25, 72, 44), "上一页", self.page == 0)
+        game.button(pygame.Rect(655, 25, 72, 44), "下一页", self.page >= self.page_count - 1)
+        game.text(f"{self.page + 1}/{self.page_count}", (651, 47), 16, (210, 230, 195), center=True)
+        for index, kind in enumerate(self.visible_plants()):
             rect = self.card_rect(index)
             chosen = kind in self.selected
             pygame.draw.rect(screen, (63, 98, 67) if chosen else (40, 63, 60), rect, border_radius=10)
